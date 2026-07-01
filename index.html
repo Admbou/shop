@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Shopping Cart</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    min-height:100vh;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:45px;
+    margin-bottom:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.info{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.info h2{
+    color:#6a11cb;
+    margin-bottom:10px;
+}
+
+.item-price{
+    color:#2575fc;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.controls{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-plus{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#2575fc;
+    color:white;
+    font-size:25px;
+}
+
+.btn-plus:hover{
+    background:#003cff;
+}
+
+.btn-minus{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#6a11cb;
+    color:white;
+    font-size:25px;
+}
+
+.btn-minus:hover{
+    background:#4d00b8;
+}
+
+.quantity{
+    font-size:28px;
+    font-weight:bold;
+    width:40px;
+    text-align:center;
+}
+
+.actions{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.heart{
+    font-size:35px;
+    cursor:pointer;
+    color:gray;
+    transition:.3s;
+}
+
+.heart.liked{
+    color:red;
+    transform:scale(1.2);
+}
+
+.btn-delete{
+    background:#ff2d55;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.btn-delete:hover{
+    background:#d6002d;
+}
+
+.total-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:40px;
+}
+
+.total-box h2{
+    color:#6a11cb;
+}
+
+.total-price{
+    color:#2575fc;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.checkout{
+    background:#6a11cb;
+    color:white;
+    padding:15px 35px;
+    border-radius:10px;
+    font-size:20px;
+}
+
+.checkout:hover{
+    background:#2575fc;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Beautiful Shopping Cart</h1>
+
+<div class="container">
+
+<div class="card">
+
+<div class="info">
+
+<img src="https://picsum.photos/120?1">
+
+<div>
+<h2>Phone</h2>
+<p class="item-price">500</p>
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="btn-minus">−</button>
+
+<span class="quantity">0</span>
+
+<button class="btn-plus">+</button>
+
+</div>
+
+<div class="actions">
+
+<span class="heart">❤</span>
+
+<button class="btn-delete">Delete</button>
+
+</div>
+
+</div>
+<!-- Product 2 -->
+<div class="card">
+
+    <div class="info">
+
+        <img src="https://picsum.photos/120?2">
+
+        <div>
+            <h2>Laptop</h2>
+            <p class="item-price">1000</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="btn-minus">−</button>
+
+        <span class="quantity">0</span>
+
+        <button class="btn-plus">+</button>
+
+    </div>
+
+    <div class="actions">
+
+        <span class="heart">❤</span>
+
+        <button class="btn-delete">Delete</button>
+
+    </div>
+
+</div>
+
+<!-- Product 3 -->
+<div class="card">
+
+    <div class="info">
+
+        <img src="https://picsum.photos/120?3">
+
+        <div>
+            <h2>Headphones</h2>
+            <p class="item-price">200</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="btn-minus">−</button>
+
+        <span class="quantity">0</span>
+
+        <button class="btn-plus">+</button>
+
+    </div>
+
+    <div class="actions">
+
+        <span class="heart">❤</span>
+
+        <button class="btn-delete">Delete</button>
+
+    </div>
+
+</div>
+
+<!-- Product 4 -->
+<div class="card">
+
+    <div class="info">
+
+        <img src="https://picsum.photos/120?4">
+
+        <div>
+            <h2>Smart Watch</h2>
+            <p class="item-price">350</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="btn-minus">−</button>
+
+        <span class="quantity">0</span>
+
+        <button class="btn-plus">+</button>
+
+    </div>
+
+    <div class="actions">
+
+        <span class="heart">❤</span>
+
+        <button class="btn-delete">Delete</button>
+
+    </div>
+
+</div>
+
+<div class="total-box">
+
+    <h2>Total</h2>
+
+    <span class="total-price">$0.00</span>
+
+    <button class="checkout">Checkout</button>
+
+</div>
+
+</div>
+
+<script>
+
+function updateTotal(){
+
+    let total = 0;
+
+    document.querySelectorAll(".card").forEach(function(card){
+
+        let price = parseFloat(card.querySelector(".item-price").textContent);
+
+        let quantity = parseInt(card.querySelector(".quantity").textContent);
+
+        total += price * quantity;
+
+    });
+
+    document.querySelector(".total-price").textContent =
+        "$" + total.toFixed(2);
+
+}
+document.querySelectorAll(".card").forEach(function(card){
+
+    const plus = card.querySelector(".btn-plus");
+    const minus = card.querySelector(".btn-minus");
+    const deleteBtn = card.querySelector(".btn-delete");
+    const heart = card.querySelector(".heart");
+    const quantity = card.querySelector(".quantity");
+
+    // Increase quantity
+    plus.addEventListener("click", function(){
+
+        quantity.textContent = parseInt(quantity.textContent) + 1;
+
+        updateTotal();
+
+    });
+
+    // Decrease quantity
+    minus.addEventListener("click", function(){
+
+        let current = parseInt(quantity.textContent);
+
+        if(current > 0){
+
+            quantity.textContent = current - 1;
+
+            updateTotal();
+
+        }
+
+    });
+
+    // Delete product
+    deleteBtn.addEventListener("click", function(){
+
+        card.remove();
+
+        updateTotal();
+
+    });
+
+    // Like product
+    heart.addEventListener("click", function(){
+
+        heart.classList.toggle("liked");
+
+    });
+
+});
+// Calculate the total when the page first loads
+updateTotal()
+// Checkout Button
+const checkoutBtn = document.querySelector(".checkout");
+
+checkoutBtn.addEventListener("click", function () {
+
+    let total = document.querySelector(".total-price").textContent;
+
+    if (confirm("Your total is " + total + ".\n\nDo you want to complete your purchase?")) {
+
+        alert("🎉 Thank you for your purchase!\n\nYour order has been placed successfully.");
+
+        // Remove all products
+        document.querySelectorAll(".card").forEach(function(card){
+            card.remove();
+        });
+
+        // Reset total
+        document.querySelector(".total-price").textContent = "$0.00";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
